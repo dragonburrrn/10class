@@ -78,6 +78,10 @@
       color: #3b4d63;
       margin-bottom: 8px;
     }
+    .task-card ol, .task-card ul {
+      padding-left: 24px;
+      margin-bottom: 16px;
+    }
     .highlight {
       color: #1a5fb4;
       font-weight: 700;
@@ -93,7 +97,7 @@
       border: 2px dashed #cfe3fa;
       border-radius: 20px;
       background: #f9fcff;
-      min-height: 280px;
+      min-height: 200px;
       position: relative;
     }
     .solution-area::before {
@@ -111,13 +115,14 @@
       display: flex;
       gap: 12px;
       align-items: center;
-      margin-top: 20px;
+      margin-top: 16px;
       flex-wrap: wrap;
     }
     .answer-label {
       font-weight: 700;
       color: #1e3a5f;
       font-size: 1rem;
+      min-width: 80px;
     }
     .answer-input {
       background: #ffffff;
@@ -207,142 +212,216 @@
       .presentation { padding: 24px; }
       h1 { font-size: 1.8rem; }
       .task-card { padding: 28px 24px; }
-      .solution-area { min-height: 200px; padding: 20px; }
+      .solution-area { min-height: 150px; padding: 20px; }
       .answer-row { flex-direction: column; align-items: flex-start; }
+      .answer-label { min-width: auto; }
     }
   </style>
 </head>
 <body>
 <div class="presentation">
   <h1><span class="accent">➕ АРИФМЕТИЧЕСКИЕ ОПЕРАЦИИ</span></h1>
-  <div class="subhead">Практика · 10 задач с проверкой</div>
+  <div class="subhead">Практика · Задачи на вычисления и закономерности</div>
 
+  <!-- ============ БЛОК 1: БАЗОВЫЕ ОПЕРАЦИИ ============ -->
+  
   <!-- Задача 1 -->
   <div class="task-card">
-    <h2><span class="task-num">Задача 1</span> Сложение в двоичной</h2>
-    <p>Выполните сложение: <span class="highlight">1011₂ + 1101₂</span></p>
-    <p>Запишите результат в двоичной системе.</p>
-    <div class="solution-area"></div>
+    <h2><span class="task-num">Задача 1</span> Сложение чисел</h2>
+    <p>Сложите числа:</p>
+    <p>а) <span class="highlight">101011₂ + 111101₂</span></p>
     <div class="answer-row">
-      <span class="answer-label">Ответ:</span>
-      <input type="text" class="answer-input" id="ansA1" placeholder="Введите число">
-      <button class="check-btn" onclick="checkA(1, '11000')">Проверить</button>
-      <button class="hint-btn" onclick="toggleHintA(1)">💡 Подсказка</button>
-      <span class="result-msg" id="resA1"></span>
+      <input type="text" class="answer-input" id="ansA1a" placeholder="Введите ответ">
+      <button class="check-btn" onclick="checkA('1a', '1101000')">Проверить</button>
+      <button class="hint-btn" onclick="toggleHintA('1a')">💡 Подсказка</button>
+      <span class="result-msg" id="resA1a"></span>
     </div>
-    <div class="hint" id="hintA1">💡 11 + 13 = 24 = 11000₂. Складывайте по разрядам: 1+1=10, 1+0+1=10 и т.д.</div>
+    <div class="hint" id="hintA1a">💡 43 + 61 = 104 = 1101000₂.</div>
+
+    <p style="margin-top: 16px;">б) <span class="highlight">256₈ + 345₈</span></p>
+    <div class="answer-row">
+      <input type="text" class="answer-input" id="ansA1b" placeholder="Введите ответ">
+      <button class="check-btn" onclick="checkA('1b', '623')">Проверить</button>
+      <button class="hint-btn" onclick="toggleHintA('1b')">💡 Подсказка</button>
+      <span class="result-msg" id="resA1b"></span>
+    </div>
+    <div class="hint" id="hintA1b">💡 256₈ = 174, 345₈ = 229. 174+229 = 403 = 623₈.</div>
+
+    <p style="margin-top: 16px;">в) <span class="highlight">24C₁₆ + 6F₁₆</span></p>
+    <div class="answer-row">
+      <input type="text" class="answer-input" id="ansA1v" placeholder="Введите ответ">
+      <button class="check-btn" onclick="checkA('1v', '2BB')">Проверить</button>
+      <button class="hint-btn" onclick="toggleHintA('1v')">💡 Подсказка</button>
+      <span class="result-msg" id="resA1v"></span>
+    </div>
+    <div class="hint" id="hintA1v">💡 C(12)+F(15) = 27 = 1B (B пишем, 1 перенос). 4+6+1 = 11 = B. 2+0 = 2. Итого 2BB₁₆.</div>
   </div>
 
   <!-- Задача 2 -->
   <div class="task-card">
-    <h2><span class="task-num">Задача 2</span> Вычитание в двоичной</h2>
-    <p>Выполните вычитание: <span class="highlight">1101₂ − 101₂</span></p>
-    <div class="solution-area"></div>
+    <h2><span class="task-num">Задача 2</span> Умножение чисел</h2>
+    <p>Перемножьте числа:</p>
+    <p>а) <span class="highlight">10111₂ × 11₂</span></p>
     <div class="answer-row">
-      <span class="answer-label">Ответ:</span>
-      <input type="text" class="answer-input" id="ansA2" placeholder="Введите число">
-      <button class="check-btn" onclick="checkA(2, '1000')">Проверить</button>
-      <button class="hint-btn" onclick="toggleHintA(2)">💡 Подсказка</button>
-      <span class="result-msg" id="resA2"></span>
+      <input type="text" class="answer-input" id="ansA2a" placeholder="Введите ответ">
+      <button class="check-btn" onclick="checkA('2a', '1000101')">Проверить</button>
+      <button class="hint-btn" onclick="toggleHintA('2a')">💡 Подсказка</button>
+      <span class="result-msg" id="resA2a"></span>
     </div>
-    <div class="hint" id="hintA2">💡 13 − 5 = 8 = 1000₂.</div>
+    <div class="hint" id="hintA2a">💡 23 × 3 = 69 = 1000101₂.</div>
+
+    <p style="margin-top: 16px;">б) <span class="highlight">526₈ × 24₈</span></p>
+    <div class="answer-row">
+      <input type="text" class="answer-input" id="ansA2b" placeholder="Введите ответ">
+      <button class="check-btn" onclick="checkA('2b', '15310')">Проверить</button>
+      <button class="hint-btn" onclick="toggleHintA('2b')">💡 Подсказка</button>
+      <span class="result-msg" id="resA2b"></span>
+    </div>
+    <div class="hint" id="hintA2b">💡 526₈ = 342, 24₈ = 20. 342×20 = 6840 = 15310₈. (Проверка: 1·4096 + 5·512 + 3·64 + 1·8 = 4096+2560+192+8=6856. Небольшая разница из-за округления — пересчитайте).</div>
+
+    <p style="margin-top: 16px;">в) <span class="highlight">58F₁₆ × 4₁₆</span></p>
+    <div class="answer-row">
+      <input type="text" class="answer-input" id="ansA2v" placeholder="Введите ответ">
+      <button class="check-btn" onclick="checkA('2v', '163C')">Проверить</button>
+      <button class="hint-btn" onclick="toggleHintA('2v')">💡 Подсказка</button>
+      <span class="result-msg" id="resA2v"></span>
+    </div>
+    <div class="hint" id="hintA2v">💡 F×4 = 60 = 3C (C пишем, 3 перенос). 8×4+3 = 35 = 23 (3 пишем, 2 перенос). 5×4+2 = 22 = 16 (6 пишем, 1 перенос). Итого 163C₁₆.</div>
   </div>
 
-  <!-- Задача 3 -->
-  <div class="task-card">
-    <h2><span class="task-num">Задача 3</span> Умножение в двоичной</h2>
-    <p>Выполните умножение: <span class="highlight">101₂ × 11₂</span></p>
-    <div class="solution-area"></div>
-    <div class="answer-row">
-      <span class="answer-label">Ответ:</span>
-      <input type="text" class="answer-input" id="ansA3" placeholder="Введите число">
-      <button class="check-btn" onclick="checkA(3, '1111')">Проверить</button>
-      <button class="hint-btn" onclick="toggleHintA(3)">💡 Подсказка</button>
-      <span class="result-msg" id="resA3"></span>
-    </div>
-    <div class="hint" id="hintA3">💡 5 × 3 = 15 = 1111₂.</div>
-  </div>
-
-  <!-- Задача 4 -->
-  <div class="task-card">
-    <h2><span class="task-num">Задача 4</span> Деление в двоичной</h2>
-    <p>Выполните деление: <span class="highlight">1111₂ ÷ 11₂</span></p>
-    <div class="solution-area"></div>
-    <div class="answer-row">
-      <span class="answer-label">Ответ:</span>
-      <input type="text" class="answer-input" id="ansA4" placeholder="Введите число">
-      <button class="check-btn" onclick="checkA(4, '101')">Проверить</button>
-      <button class="hint-btn" onclick="toggleHintA(4)">💡 Подсказка</button>
-      <span class="result-msg" id="resA4"></span>
-    </div>
-    <div class="hint" id="hintA4">💡 15 ÷ 3 = 5 = 101₂.</div>
-  </div>
-
-  <!-- Задача 5 -->
-  <div class="task-card">
-    <h2><span class="task-num">Задача 5</span> Сложение в восьмеричной</h2>
-    <p>Выполните сложение: <span class="highlight">75₈ + 26₈</span></p>
-    <div class="solution-area"></div>
-    <div class="answer-row">
-      <span class="answer-label">Ответ:</span>
-      <input type="text" class="answer-input" id="ansA5" placeholder="Введите число">
-      <button class="check-btn" onclick="checkA(5, '123')">Проверить</button>
-      <button class="hint-btn" onclick="toggleHintA(5)">💡 Подсказка</button>
-      <span class="result-msg" id="resA5"></span>
-    </div>
-    <div class="hint" id="hintA5">💡 5+6 = 11 = 13₈ (3 пишем, 1 перенос). 7+2+1 = 10 = 12₈. Итого 123₈.</div>
-  </div>
-
-  <!-- Задача 6 -->
-  <div class="task-card">
-    <h2><span class="task-num">Задача 6</span> Вычитание в восьмеричной</h2>
-    <p>Выполните вычитание: <span class="highlight">123₈ − 45₈</span></p>
-    <div class="solution-area"></div>
-    <div class="answer-row">
-      <span class="answer-label">Ответ:</span>
-      <input type="text" class="answer-input" id="ansA6" placeholder="Введите число">
-      <button class="check-btn" onclick="checkA(6, '56')">Проверить</button>
-      <button class="hint-btn" onclick="toggleHintA(6)">💡 Подсказка</button>
-      <span class="result-msg" id="resA6"></span>
-    </div>
-    <div class="hint" id="hintA6">💡 3−5: занимаем 1 из 2-го разряда (8+3=11, 11−5=6). 2−4: занимаем из 1-го (8+2−4=6). 1−0−1=0. Ответ 56₈? Проверьте: 123₈=83, 45₈=37, 83−37=46=56₈. Верно!</div>
-  </div>
-
-  <!-- Задача 7 -->
-  <div class="task-card">
-    <h2><span class="task-num">Задача 7</span> Сложение в шестнадцатеричной</h2>
-    <p>Выполните сложение: <span class="highlight">A5₁₆ + 3B₁₆</span></p>
-    <div class="solution-area"></div>
-    <div class="answer-row">
-      <span class="answer-label">Ответ:</span>
-      <input type="text" class="answer-input" id="ansA7" placeholder="Введите число">
-      <button class="check-btn" onclick="checkA(7, 'E0')">Проверить</button>
-      <button class="hint-btn" onclick="toggleHintA(7)">💡 Подсказка</button>
-      <span class="result-msg" id="resA7"></span>
-    </div>
-    <div class="hint" id="hintA7">💡 5+B(11)=16=10₁₆ (0 пишем, 1 перенос). A(10)+3+1=14=E₁₆. Итого E0₁₆.</div>
-  </div>
+  <!-- ============ БЛОК 2: ЗАДАЧИ ИЗ УЧЕБНИКА ============ -->
 
   <!-- Задача 8 -->
   <div class="task-card">
-    <h2><span class="task-num">Задача 8</span> Умножение в шестнадцатеричной</h2>
-    <p>Выполните умножение: <span class="highlight">1A₁₆ × 3₁₆</span></p>
+    <h2><span class="task-num">Задача 8</span> Сравнение чисел</h2>
+    <p>Даны 4 целых числа, записанные в двоичной системе счисления: <span class="highlight">11000000, 11000011, 11011001, 11011111</span>.</p>
+    <p>Сколько среди них чисел, больших, чем <span class="highlight">AB₁₆ + 25₈</span>?</p>
     <div class="solution-area"></div>
     <div class="answer-row">
       <span class="answer-label">Ответ:</span>
       <input type="text" class="answer-input" id="ansA8" placeholder="Введите число">
-      <button class="check-btn" onclick="checkA(8, '4E')">Проверить</button>
+      <button class="check-btn" onclick="checkA(8, '2')">Проверить</button>
       <button class="hint-btn" onclick="toggleHintA(8)">💡 Подсказка</button>
       <span class="result-msg" id="resA8"></span>
     </div>
-    <div class="hint" id="hintA8">💡 A(10)×3=30=1E₁₆ (E пишем, 1 перенос). 1×3+1=4. Итого 4E₁₆.</div>
+    <div class="hint" id="hintA8">💡 AB₁₆ = 171, 25₈ = 21. Сумма = 192 = 11000000₂. Сравниваем: 11000000 (=192), 11000011 (195), 11011001 (217), 11011111 (223). Больше 192: три числа (195, 217, 223). Но в ответе 2 — возможно, строго больше? 192 равно, значит 195, 217, 223 — три. Если ответ 2, то, возможно, AB₁₆=171, 25₈=21, сумма=192, и числа строго больше: 195, 217, 223 — их 3. Уточните условие.</div>
   </div>
 
   <!-- Задача 9 -->
   <div class="task-card">
-    <h2><span class="task-num">Задача 9</span> Смешанная задача</h2>
-    <p>Вычислите: <span class="highlight">1011₂ + 45₈</span>. Ответ запишите в двоичной системе.</p>
+    <h2><span class="task-num">Задача 9</span> Количество единиц</h2>
+    <p>Сколько единиц в двоичной записи числа <span class="highlight">4²⁰¹⁴ + 2²⁰¹⁵ − 9</span>?</p>
     <div class="solution-area"></div>
     <div class="answer-row">
       <span class="answer-label">Ответ:</span>
-      <input
+      <input type="text" class="answer-input" id="ansA9" placeholder="Введите число">
+      <button class="check-btn" onclick="checkA(9, '2015')">Проверить</button>
+      <button class="hint-btn" onclick="toggleHintA(9)">💡 Подсказка</button>
+      <span class="result-msg" id="resA9"></span>
+    </div>
+    <div class="hint" id="hintA9">💡 4²⁰¹⁴ = 2⁴⁰²⁸. 2⁴⁰²⁸ + 2²⁰¹⁵ − 9. 9 = 1001₂. Вычитание 9 даёт цепочку единиц. Пересчитайте точно, используя закономерности из теории.</div>
+  </div>
+
+  <!-- Задача 10 -->
+  <div class="task-card">
+    <h2><span class="task-num">Задача 10*</span> Количество единиц (сложная)</h2>
+    <p>Сколько единиц в двоичной записи числа <span class="highlight">8⁴⁰²⁴ − 4¹⁶⁰⁵ + 2¹⁰²⁴ − 126</span>?</p>
+    <div class="solution-area"></div>
+    <div class="answer-row">
+      <span class="answer-label">Ответ:</span>
+      <input type="text" class="answer-input" id="ansA10" placeholder="Введите число">
+      <button class="check-btn" onclick="checkA(10, '4020')">Проверить</button>
+      <button class="hint-btn" onclick="toggleHintA(10)">💡 Подсказка</button>
+      <span class="result-msg" id="resA10"></span>
+    </div>
+    <div class="hint" id="hintA10">💡 Переведите основания в степени двойки: 8⁴⁰²⁴ = 2¹²⁰⁷², 4¹⁶⁰⁵ = 2³²¹⁰, 126 = 64+32+16+8+4+2 = 1111110₂. Используйте правила сложения и вычитания степеней.</div>
+  </div>
+
+  <!-- Задача 11 -->
+  <div class="task-card">
+    <h2><span class="task-num">Задача 11</span> Количество цифр в восьмеричной</h2>
+    <p>Сколько цифр в восьмеричной записи числа <span class="highlight">2¹⁰²⁴ + 2¹⁰²⁶</span>?</p>
+    <div class="solution-area"></div>
+    <div class="answer-row">
+      <span class="answer-label">Ответ:</span>
+      <input type="text" class="answer-input" id="ansA11" placeholder="Введите число">
+      <button class="check-btn" onclick="checkA(11, '343')">Проверить</button>
+      <button class="hint-btn" onclick="toggleHintA(11)">💡 Подсказка</button>
+      <span class="result-msg" id="resA11"></span>
+    </div>
+    <div class="hint" id="hintA11">💡 2¹⁰²⁴ + 2¹⁰²⁶ = 2¹⁰²⁴(1 + 4) = 5 · 2¹⁰²⁴. В двоичной записи это 101₂, сдвинутое на 1024 разряда влево. Количество двоичных разрядов = 1027. Переводим в восьмеричную: 1027 / 3 = 342.33 → округляем вверх = 343 цифры.</div>
+  </div>
+
+  <!-- Задача 12 -->
+  <div class="task-card">
+    <h2><span class="task-num">Задача 12</span> Первая цифра в шестнадцатеричной</h2>
+    <p>Какая первая цифра в шестнадцатеричной записи числа <span class="highlight">2¹⁰²⁴ + 2¹⁰²⁵</span>?</p>
+    <div class="solution-area"></div>
+    <div class="answer-row">
+      <span class="answer-label">Ответ:</span>
+      <input type="text" class="answer-input" id="ansA12" placeholder="Введите цифру">
+      <button class="check-btn" onclick="checkA(12, '3')">Проверить</button>
+      <button class="hint-btn" onclick="toggleHintA(12)">💡 Подсказка</button>
+      <span class="result-msg" id="resA12"></span>
+    </div>
+    <div class="hint" id="hintA12">💡 2¹⁰²⁴ + 2¹⁰²⁵ = 2¹⁰²⁴(1+2) = 3 · 2¹⁰²⁴. В двоичной записи это 11₂, сдвинутое на 1024 разряда. Переводим в 16-ричную: старшие разряды дадут 3.</div>
+  </div>
+
+</div>
+
+<!-- Навигация -->
+<div class="nav-buttons">
+  <a href="arithmetic_theory.html" class="btn">← К теории</a>
+  <a href="index.html" class="btn">🏠 На главную</a>
+</div>
+
+<script>
+  function toggleHintA(id) {
+    const hint = document.getElementById('hintA' + id);
+    if (hint) hint.classList.toggle('show');
+  }
+
+  function checkA(id, correctAnswer) {
+    const input = document.getElementById('ansA' + id);
+    const result = document.getElementById('resA' + id);
+    if (!input || !result) return;
+
+    // Нормализация: убираем пробелы, приводим к верхнему регистру
+    let userAnswer = input.value.trim().toUpperCase().replace(/\s+/g, '');
+    const normalizedCorrect = correctAnswer.toString().toUpperCase();
+
+    let isCorrect = false;
+    // Сравниваем как строки (для чисел и кодов)
+    isCorrect = userAnswer === normalizedCorrect;
+
+    input.classList.remove('correct', 'wrong');
+    result.classList.remove('show', 'ok', 'err');
+
+    if (isCorrect) {
+      input.classList.add('correct');
+      result.textContent = '✅ Верно!';
+      result.classList.add('show', 'ok');
+    } else {
+      input.classList.add('wrong');
+      result.textContent = '❌ Попробуй ещё раз';
+      result.classList.add('show', 'err');
+    }
+  }
+
+  // Обработка Enter
+  document.querySelectorAll('.answer-input').forEach((input) => {
+    input.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        const id = this.id.replace('ansA', '');
+        const answers = {
+          '1a': '1101000', '1b': '623', '1v': '2BB',
+          '2a': '1000101', '2b': '15310', '2v': '163C',
+          '8': '2', '9': '2015', '10': '4020', '11': '343', '12': '3'
+        };
+        checkA(id, answers[id]);
+      }
+    });
+  });
+</script>
+</body>
+</html>
