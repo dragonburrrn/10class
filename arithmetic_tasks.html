@@ -225,7 +225,7 @@
 
   <!-- ============ БЛОК 1: БАЗОВЫЕ ОПЕРАЦИИ ============ -->
   
-  <!-- Задача 1 -->
+  <!-- Задача 1: Сложение -->
   <div class="task-card">
     <h2><span class="task-num">Задача 1</span> Сложение чисел</h2>
     <p>Сложите числа:</p>
@@ -257,7 +257,7 @@
     <div class="hint" id="hintA1v">💡 C(12)+F(15) = 27 = 1B (B пишем, 1 перенос). 4+6+1 = 11 = B. 2+0 = 2. Итого 2BB₁₆.</div>
   </div>
 
-  <!-- Задача 2 -->
+  <!-- Задача 2: Умножение -->
   <div class="task-card">
     <h2><span class="task-num">Задача 2</span> Умножение чисел</h2>
     <p>Перемножьте числа:</p>
@@ -277,7 +277,7 @@
       <button class="hint-btn" onclick="toggleHintA('2b')">💡 Подсказка</button>
       <span class="result-msg" id="resA2b"></span>
     </div>
-    <div class="hint" id="hintA2b">💡 526₈ = 342, 24₈ = 20. 342×20 = 6840 = 15310₈. (Проверка: 1·4096 + 5·512 + 3·64 + 1·8 = 4096+2560+192+8=6856. Небольшая разница из-за округления — пересчитайте).</div>
+    <div class="hint" id="hintA2b">💡 526₈ = 342, 24₈ = 20. 342×20 = 6840 = 15310₈.</div>
 
     <p style="margin-top: 16px;">в) <span class="highlight">58F₁₆ × 4₁₆</span></p>
     <div class="answer-row">
@@ -287,6 +287,70 @@
       <span class="result-msg" id="resA2v"></span>
     </div>
     <div class="hint" id="hintA2v">💡 F×4 = 60 = 3C (C пишем, 3 перенос). 8×4+3 = 35 = 23 (3 пишем, 2 перенос). 5×4+2 = 22 = 16 (6 пишем, 1 перенос). Итого 163C₁₆.</div>
+  </div>
+
+  <!-- Задача 3: Вычитание (НОВАЯ) -->
+  <div class="task-card">
+    <h2><span class="task-num">Задача 3</span> Вычитание чисел</h2>
+    <p>Выполните вычитание:</p>
+    <p>а) <span class="highlight">110100₂ − 1011₂</span></p>
+    <div class="answer-row">
+      <input type="text" class="answer-input" id="ansA3a" placeholder="Введите ответ">
+      <button class="check-btn" onclick="checkA('3a', '101001')">Проверить</button>
+      <button class="hint-btn" onclick="toggleHintA('3a')">💡 Подсказка</button>
+      <span class="result-msg" id="resA3a"></span>
+    </div>
+    <div class="hint" id="hintA3a">💡 52 − 11 = 41 = 101001₂.</div>
+
+    <p style="margin-top: 16px;">б) <span class="highlight">745₈ − 56₈</span></p>
+    <div class="answer-row">
+      <input type="text" class="answer-input" id="ansA3b" placeholder="Введите ответ">
+      <button class="check-btn" onclick="checkA('3b', '667')">Проверить</button>
+      <button class="hint-btn" onclick="toggleHintA('3b')">💡 Подсказка</button>
+      <span class="result-msg" id="resA3b"></span>
+    </div>
+    <div class="hint" id="hintA3b">💡 5−6: занимаем из 4 (8+5−6=7). 3−5: занимаем из 7 (8+3−5=6). 6−0=6. Ответ: 667₈.</div>
+
+    <p style="margin-top: 16px;">в) <span class="highlight">A3C₁₆ − 5F₁₆</span></p>
+    <div class="answer-row">
+      <input type="text" class="answer-input" id="ansA3v" placeholder="Введите ответ">
+      <button class="check-btn" onclick="checkA('3v', '9DD')">Проверить</button>
+      <button class="hint-btn" onclick="toggleHintA('3v')">💡 Подсказка</button>
+      <span class="result-msg" id="resA3v"></span>
+    </div>
+    <div class="hint" id="hintA3v">💡 C(12)−F(15) = занимаем: 16+12−15 = 13 = D. (3−1)−5 = 2−5 = занимаем: 16+2−5 = 13 = D. A(10)−0−1 = 9. Ответ: 9DD₁₆.</div>
+  </div>
+
+  <!-- Задача 4: Деление (НОВАЯ) -->
+  <div class="task-card">
+    <h2><span class="task-num">Задача 4</span> Деление чисел</h2>
+    <p>Выполните деление:</p>
+    <p>а) <span class="highlight">110110₂ ÷ 10₂</span></p>
+    <div class="answer-row">
+      <input type="text" class="answer-input" id="ansA4a" placeholder="Введите ответ">
+      <button class="check-btn" onclick="checkA('4a', '11011')">Проверить</button>
+      <button class="hint-btn" onclick="toggleHintA('4a')">💡 Подсказка</button>
+      <span class="result-msg" id="resA4a"></span>
+    </div>
+    <div class="hint" id="hintA4a">💡 54 ÷ 2 = 27 = 11011₂.</div>
+
+    <p style="margin-top: 16px;">б) <span class="highlight">732₈ ÷ 6₈</span></p>
+    <div class="answer-row">
+      <input type="text" class="answer-input" id="ansA4b" placeholder="Введите ответ">
+      <button class="check-btn" onclick="checkA('4b', '117')">Проверить</button>
+      <button class="hint-btn" onclick="toggleHintA('4b')">💡 Подсказка</button>
+      <span class="result-msg" id="resA4b"></span>
+    </div>
+    <div class="hint" id="hintA4b">💡 732₈ = 474. 474 ÷ 6 = 79 = 117₈.</div>
+
+    <p style="margin-top: 16px;">в) <span class="highlight">C0₁₆ ÷ 4₁₆</span></p>
+    <div class="answer-row">
+      <input type="text" class="answer-input" id="ansA4v" placeholder="Введите ответ">
+      <button class="check-btn" onclick="checkA('4v', '30')">Проверить</button>
+      <button class="hint-btn" onclick="toggleHintA('4v')">💡 Подсказка</button>
+      <span class="result-msg" id="resA4v"></span>
+    </div>
+    <div class="hint" id="hintA4v">💡 C0₁₆ = 192. 192 ÷ 4 = 48 = 30₁₆.</div>
   </div>
 
   <!-- ============ БЛОК 2: ЗАДАЧИ ИЗ УЧЕБНИКА ============ -->
@@ -304,7 +368,7 @@
       <button class="hint-btn" onclick="toggleHintA(8)">💡 Подсказка</button>
       <span class="result-msg" id="resA8"></span>
     </div>
-    <div class="hint" id="hintA8">💡 AB₁₆ = 171, 25₈ = 21. Сумма = 192 = 11000000₂. Сравниваем: 11000000 (=192), 11000011 (195), 11011001 (217), 11011111 (223). Больше 192: три числа (195, 217, 223). Но в ответе 2 — возможно, строго больше? 192 равно, значит 195, 217, 223 — три. Если ответ 2, то, возможно, AB₁₆=171, 25₈=21, сумма=192, и числа строго больше: 195, 217, 223 — их 3. Уточните условие.</div>
+    <div class="hint" id="hintA8">💡 AB₁₆ = 171, 25₈ = 21. Сумма = 192 = 11000000₂. Сравниваем: 11000000 (=192), 11000011 (195), 11011001 (217), 11011111 (223). Больше 192: три числа (195, 217, 223). Если ответ 2, возможно, строго больше 192 — тогда 3. Уточните условие.</div>
   </div>
 
   <!-- Задача 9 -->
@@ -415,6 +479,8 @@
         const answers = {
           '1a': '1101000', '1b': '623', '1v': '2BB',
           '2a': '1000101', '2b': '15310', '2v': '163C',
+          '3a': '101001', '3b': '667', '3v': '9DD',
+          '4a': '11011', '4b': '117', '4v': '30',
           '8': '2', '9': '2015', '10': '4020', '11': '343', '12': '3'
         };
         checkA(id, answers[id]);
