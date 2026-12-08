@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Арифметические операции в СС | Теория</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: #f4f7fb;
+      background-image: radial-gradient(#d8e3f0 1px, transparent 1px);
+      background-size: 24px 24px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px;
+      color: #1e2a3a;
+    }
+    .presentation {
+      max-width: 1100px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 32px;
+      box-shadow: 0 20px 50px -20px rgba(30, 60, 100, 0.25), 0 0 0 1px rgba(120, 160, 200, 0.15);
+      padding: 40px 48px 48px;
+    }
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-align: center;
+      color: #1e3a5f;
+      margin-bottom: 8px;
+    }
+    h1 .accent {
+      background: linear-gradient(135deg, #2c7be5, #4dabf7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .subhead {
+      text-align: center;
+      font-size: 1.05rem;
+      color: #6b7f99;
+      margin-bottom: 36px;
+      border-bottom: 2px dashed #d8e3f0;
+      padding-bottom: 20px;
+    }
+    .theory-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .card {
+      background: #fbfdff;
+      border-radius: 24px;
+      padding: 28px;
+      border: 1px solid #e1eaf5;
+      box-shadow: 0 4px 16px -8px rgba(30, 60, 100, 0.1);
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .card:hover {
+      border-color: #b8d4f0;
+      box-shadow: 0 8px 24px -10px rgba(30, 60, 100, 0.18);
+      transform: translateY(-2px);
+    }
+    .card h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #1e3a5f;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card p, .card li {
+      font-size: 1.02rem;
+      line-height: 1.65;
+      color: #3b4d63;
+    }
+    .card ul, .card ol { padding-left: 24px; margin: 12px 0; }
+    .card li { margin-bottom: 8px; }
+    .highlight {
+      color: #1a5fb4;
+      font-weight: 700;
+      font-family: 'Courier New', monospace;
+      background: #eaf3fe;
+      padding: 2px 8px;
+      border-radius: 8px;
+      border: 1px solid #cfe3fa;
+    }
+    .formula {
+      background: #eef6ff;
+      border-radius: 16px;
+      padding: 18px;
+      font-family: 'Fira Code', 'Courier New', monospace;
+      font-size: 1.15rem;
+      color: #0b4a8f;
+      font-weight: 700;
+      margin: 16px 0;
+      border: 1px solid #cfe3fa;
+      text-align: center;
+    }
+    .accent-block {
+      background: #eaf3fe;
+      border-left: 4px solid #4dabf7;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 16px 0;
+      color: #1e3a5f;
+    }
+    .accent-block strong { color: #1a5fb4; }
+    .example-block {
+      background: #f0f9f4;
+      border-left: 4px solid #34a853;
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin: 16px 0;
+      color: #1e3a5f;
+    }
+    .example-block .example-title {
+      font-weight: 700;
+      color: #1e7e34;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .binary-block {
+      background: #eef6ff;
+      border-radius: 16px;
+      padding: 16px;
+      font-family: 'Fira Code', 'Courier New', monospace;
+      font-size: 1.05rem;
+      letter-spacing: 1px;
+      color: #0b4a8f;
+      font-weight: 600;
+      margin: 16px 0;
+      word-break: break-word;
+      border: 1px solid #cfe3fa;
+      text-align: center;
+      line-height: 1.6;
+    }
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 2px solid #eef3f9;
+    }
+    .btn {
+      background: linear-gradient(135deg, #2c7be5, #4dabf7);
+      border: none;
+      padding: 16px 40px;
+      border-radius: 60px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 20px -8px rgba(44, 123, 229, 0.6);
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+    .btn:hover {
+      background: linear-gradient(135deg, #1a5fb4, #2c7be5);
+      transform: translateY(-2px);
+    }
+    .btn.secondary {
+      background: #ffffff;
+      color: #1a5fb4;
+      border: 2px solid #cfe3fa;
+      box-shadow: none;
+    }
+    .btn.secondary:hover { background: #eaf3fe; border-color: #4dabf7; }
+    @media (max-width: 800px) {
+      .presentation { padding: 24px; }
+      h1 { font-size: 1.9rem; }
+      .theory-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="presentation">
+  <h1><span class="accent">➕ АРИФМЕТИЧЕСКИЕ ОПЕРАЦИИ</span></h1>
+  <div class="subhead">Сложение · Вычитание · Умножение · Деление в позиционных системах</div>
+
+  <div class="theory-grid">
+    <!-- 1. Общие принципы -->
+    <div class="card">
+      <h2>📌 Общие принципы</h2>
+      <p>Арифметические операции в любой позиционной системе счисления выполняются по тем же правилам, что и в десятичной, но с учётом <strong>основания системы</strong>.</p>
+      <p>Главное правило: <span class="highlight">если результат операции превышает или равен основанию, происходит перенос в следующий разряд</span>.</p>
+      <div class="accent-block">
+        <strong>Пример:</strong> в двоичной системе 1+1 = 10₂ (ноль пишем, единицу переносим). В восьмеричной 7+1 = 10₈.
+      </div>
+    </div>
+
+    <!-- 2. Сложение -->
+    <div class="card">
+      <h2>➕ Сложение</h2>
+      <p>Складываем цифры по разрядам справа налево. Если сумма в разряде ≥ основания, записываем остаток от деления на основание, а целую часть переносим в следующий разряд.</p>
+      <p><strong>Таблица сложения в двоичной системе:</strong></p>
+      <div class="binary-block">
+        0 + 0 = 0<br>
+        0 + 1 = 1<br>
+        1 + 0 = 1<br>
+        1 + 1 = 10 (0, перенос 1)<br>
+        1 + 1 + 1 = 11 (1, перенос 1)
+      </div>
+      <div class="example-block">
+        <div class="example-title">📌 Пример (двоичная)</div>
+        <div class="binary-block">
+          1011₂<br>
+        + 1101₂<br>
+        ───────<br>
+         11000₂
+        </div>
+        <p>Проверка: 11 + 13 = 24 = 11000₂.</p>
+      </div>
+    </div>
+
+    <!-- 3. Вычитание -->
+    <div class="card">
+      <h2>➖ Вычитание</h2>
+      <p>Вычитаем по разрядам справа налево. Если цифра уменьшаемого меньше цифры вычитаемого, занимаем единицу из старшего разряда (она равна основанию).</p>
+      <p><strong>Таблица вычитания в двоичной системе:</strong></p>
+      <div class="binary-block">
+        0 − 0 = 0<br>
+        1 − 0 = 1<br>
+        1 − 1 = 0<br>
+        0 − 1 = 1 (занимаем 1 из старшего разряда)
+      </div>
+      <div class="example-block">
+        <div class="example-title">📌 Пример (двоичная)</div>
+        <div class="binary-block">
+          1101₂<br>
+        −  101₂<br>
+        ───────<br>
+          1000₂
+        </div>
+        <p>Проверка: 13 − 5 = 8 = 1000₂.</p>
+      </div>
+    </div>
+
+    <!-- 4. Умножение -->
+    <div class="card">
+      <h2>✖️ Умножение</h2>
+      <p>Умножение сводится к умножению на каждую цифру и сложению сдвинутых результатов (как в десятичной системе).</p>
+      <p><strong>Таблица умножения в двоичной системе:</strong></p>
+      <div class="binary-block">
+        0 × 0 = 0<br>
+        0 × 1 = 0<br>
+        1 × 0 = 0<br>
+        1 × 1 = 1
+      </div>
+      <div class="example-block">
+        <div class="example-title">📌 Пример (двоичная)</div>
+        <div class="binary-block">
+          101₂<br>
+        ×  11₂<br>
+        ───────<br>
+          101<br>
+         101<br>
+        ───────<br>
+         1111₂
+        </div>
+        <p>Проверка: 5 × 3 = 15 = 1111₂.</p>
+      </div>
+    </div>
+
+    <!-- 5. Деление -->
+    <div class="card">
+      <h2>➗ Деление</h2>
+      <p>Деление выполняется уголком, как в десятичной системе. Подбираем цифру частного так, чтобы произведение делителя на эту цифру не превышало текущего остатка.</p>
+      <div class="example-block">
+        <div class="example-title">📌 Пример (двоичная)</div>
+        <div class="binary-block">
+          1111₂ ÷ 11₂ = 101₂
+        </div>
+        <p>Проверка: 15 ÷ 3 = 5 = 101₂.</p>
+      </div>
+    </div>
+
+    <!-- 6. Примеры в восьмеричной -->
+    <div class="card">
+      <h2>🔢 Примеры в восьмеричной системе</h2>
+      <p>В восьмеричной системе основание = 8. При сложении, если сумма ≥ 8, переносим 1 в следующий разряд.</p>
+      <div class="example-block">
+        <div class="example-title">📌 Сложение</div>
+        <div class="binary-block">
+          75₈<br>
+        + 26₈<br>
+        ──────<br>
+         123₈
+        </div>
+        <p>5+6 = 11 = 13₈ (3 пишем, 1 переносим). 7+2+1 = 10 = 12₈. Итого 123₈.</p>
+      </div>
+      <div class="example-block">
+        <div class="example-title">📌 Умножение</div>
+        <div class="binary-block">
+          12₈ × 5₈ = 62₈
+        </div>
+        <p>2×5 = 10 = 12₈ (2 пишем, 1 переносим). 1×5+1 = 6. Итого 62₈.</p>
+      </div>
+    </div>
+
+    <!-- 7. Примеры в шестнадцатеричной -->
+    <div class="card">
+      <h2>🔠 Примеры в шестнадцатеричной системе</h2>
+      <p>В шестнадцатеричной системе основание = 16. Цифры: 0–9 и A(10), B(11), C(12), D(13), E(14), F(15).</p>
+      <div class="example-block">
+        <div class="example-title">📌 Сложение</div>
+        <div class="binary-block">
+          A5₁₆<br>
+        + 3B₁₆<br>
+        ──────<br>
+          E0₁₆
+        </div>
+        <p>5+B(11) = 16 = 10₁₆ (0 пишем, 1 переносим). A(10)+3+1 = 14 = E₁₆. Итого E0₁₆.</p>
+      </div>
+      <div class="example-block">
+        <div class="example-title">📌 Умножение</div>
+        <div class="binary-block">
+          1A₁₆ × 3₁₆ = 4E₁₆
+        </div>
+        <p>A(10)×3 = 30 = 1E₁₆ (E пишем, 1 переносим). 1×3+1 = 4. Итого 4E₁₆.</p>
+      </div>
+    </div>
+
+    <!-- 8. Проверка через десятичную -->
+    <div class="card">
+      <h2>✅ Проверка через десятичную систему</h2>
+      <p>Чтобы убедиться в правильности вычислений, переведите числа в десятичную систему, выполните операцию и переведите результат обратно.</p>
+      <div class="accent-block">
+        <strong>Пример:</strong> 1011₂ + 1101₂ = 11000₂.<br>
+        Проверка: 11 + 13 = 24; 24₁₀ = 11000₂. Верно!
+      </div>
+      <p>Этот приём особенно полезен при работе с восьмеричной и шестнадцатеричной системами.</p>
+    </div>
+    <!-- 9. Закономерности степеней двойки -->
+    <div class="card">
+      <h2>🔍 Закономерности в двоичной записи</h2>
+      <p>При работе с выражениями, содержащими степени двойки, полезно знать следующие закономерности:</p>
+      
+      <div class="example-block">
+        <div class="example-title">📌 Степени двойки</div>
+        <p>Число вида \(2^n\) в двоичной записи выглядит как единица и \(n\) нулей:</p>
+        <div class="binary-block">
+          2¹ = 10 = 1 + 1<br>
+          2² = 100 = 11 + 1<br>
+          2³ = 1000 = 111 + 1<br>
+          2⁴ = 10000 = 1111 + 1
+        </div>
+        <p>В общем виде: <span class="highlight">2ⁿ = 10...0₂ = 1...1₂ + 1</span> (где \(n\) нулей и \(n\) единиц соответственно).</p>
+      </div>
+
+      <div class="example-block">
+        <div class="example-title">📌 Сумма и разность степеней</div>
+        <p>Для натуральных \(n > m\):</p>
+        <div class="binary-block">
+          2ⁿ + 2ᵐ = 10...010...0₂ (единицы на позициях n и m)
+        </div>
+        <div class="binary-block">
+          2ⁿ − 2ᵐ = 1...10...0₂ (n−m единиц, затем m нулей)
+        </div>
+        <p>Например: \(2^5 - 2^2 = 100000₂ - 100₂ = 11100₂\) (3 единицы и 2 нуля).</p>
+      </div>
+    </div>
+
+    <!-- 10. Пример 1 из учебника -->
+    <div class="card">
+      <h2>📝 Пример 1: Подсчёт единиц</h2>
+      <p><strong>Условие:</strong> Найдите количество единиц в двоичной записи результата выражения:</p>
+      <div class="binary-block">2⁴⁰⁰⁰ + 2⁴⁰¹⁶ + 2²⁰¹⁸ − 8⁶⁰⁰ + 6</div>
+      
+      <p><strong>Решение:</strong></p>
+      <ol>
+        <li>Представим все операнды в виде степеней двойки:
+          <ul>
+            <li>\(4^{2016} = (2^2)^{2016} = 2^{4032}\)</li>
+            <li>\(8^{600} = (2^3)^{600} = 2^{1800}\)</li>
+            <li>\(6 = 4 + 2 = 2^2 + 2^1\)</li>
+          </ul>
+        </li>
+        <li>Исходное выражение примет вид:
+          <div class="binary-block" style="font-size: 0.95rem;">2⁴⁰⁰⁰ + 2⁴⁰³² + 2²⁰¹⁸ − 2¹⁸⁰⁰ + 2² + 2¹</div>
+        </li>
+        <li>Для работы с десятичными числами вида \(2^n\) используем закономерности:
+          <ul>
+            <li>Слагаемые \(2^{4032}\) и \(2^{4000}\) внесут в двоичную сумму по одной единице.</li>
+            <li>Разность \(2^{2018} − 2^{1800}\) в двоичной записи представляет собой цепочку из <strong>218 единиц</strong> и следующих за ними <strong>1800 нулей</strong>.<br>
+            <em>(так как \(2018 - 1800 = 218\))</em></li>
+            <li>Слагаемые \(2^2\) и \(2^1\) дают ещё <strong>2 единицы</strong>.</li>
+          </ul>
+        </li>
+        <li>Итоговое количество единиц: 
+          <div class="formula">1 + 1 + 218 + 1 + 1 = 222</div>
+        </li>
+      </ol>
+      <div class="accent-block">
+        <strong>Ответ:</strong> 222 единицы.
+      </div>
+    </div>
+
+    <!-- 11. Пример 2 из учебника -->
+    <div class="card">
+      <h2>📝 Пример 2: Количество цифр в восьмеричной записи</h2>
+      <p><strong>Условие:</strong> Найдите количество цифр в восьмеричной записи числа, являющегося результатом десятичного выражения:</p>
+      <div class="binary-block">2²⁰⁰⁹ + 2²⁰⁰⁸ + 2²⁰⁰⁷ + 2²⁰⁰⁶</div>
+      
+      <p><strong>Решение:</strong></p>
+      <ol>
+        <li>Двоичное представление исходного числа имеет вид:
+          <div class="binary-block">
+            11110...0₂
+          </div>
+          <p>Всего в этой записи <strong>300 двоичных символов</strong>.</p>
+        </li>
+        <li>При переводе двоичного числа в восьмеричную систему счисления каждая триада (3 бита) исходного числа заменяется восьмеричной цифрой.</li>
+        <li>Следовательно, восьмеричное представление состоит из:
+          <div class="formula">300 ÷ 3 = 100 цифр</div>
+        </li>
+      </ol>
+      <div class="accent-block">
+        <strong>Ответ:</strong> 100 цифр.
+      </div>
+    </div>
+  </div>
+
+  <!-- Навигация -->
+  <div class="nav-buttons">
+    <a href="index.html" class="btn secondary">← На главную</a>
+    <a href="arithmetic_tasks.html" class="btn">Перейти к заданиям →</a>
+  </div>
+</div>
+</body>
+</html>
